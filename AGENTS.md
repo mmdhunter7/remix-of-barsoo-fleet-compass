@@ -52,3 +52,4 @@ use the editor.
 - Driver document alerts use an RLS-invoker view and Iran-local dates, with per-document lead times; admin-only panels poll alerts while open. Why: expiry warnings stay current without exposing private driver details.
 - Flight travelers store both ticket legs and link through mission_stops; ticket files use private admin-only storage and short-lived signed downloads. Why: transport assignments retain passenger links without exposing tickets.
 - History folder counts use grouped database views, and total queries are independent of date/page filters. Why: totals cover the full archive and deleted-driver standby folders remain reachable.
+- Deletion and restoration RPCs use only static, allowlisted table statements and fail-closed active-admin checks; retain their existing signatures and server deadlines. Why: user input and stored deletion requests must never construct privileged SQL.

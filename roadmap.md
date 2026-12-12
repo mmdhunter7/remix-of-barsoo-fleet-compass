@@ -1,5 +1,9 @@
 # Barsoo roadmap
 
+## Selected deletion-function security request
+- [x] Replace dynamic deletion/restoration commands with static allowlisted statements and fail-closed active-admin checks
+- [x] Verify database permissions, six-second restoration and denied access with rolled-back database regression fixtures; four existing tests pass, basic rescan clears both selected findings and finding statuses are updated
+
 ## Selected security fixes
 - [x] Protect administrator setup, inactive-account permissions and role lookup
 - [x] Restrict settings access to active application roles

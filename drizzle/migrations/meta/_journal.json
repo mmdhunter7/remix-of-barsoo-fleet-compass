@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797073927099,
+      "tag": "0000_secure_deletion_functions_static_commands",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797074035506,
+      "tag": "0001_verify_deletion_security_regressions",
+      "breakpoints": true
+    }
+  ]
 }
