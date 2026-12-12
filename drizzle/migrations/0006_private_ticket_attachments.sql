@@ -1,4 +1,0 @@
-ALTER TABLE public.flight_travelers ADD COLUMN outbound_file text, ADD COLUMN return_file text;
-CREATE POLICY travel_tickets_admin_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'travel-tickets' AND (select public.has_role((select auth.uid()), 'admin')));
-CREATE POLICY travel_tickets_admin_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'travel-tickets' AND (select public.has_role((select auth.uid()), 'admin')));
-CREATE POLICY travel_tickets_admin_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'travel-tickets' AND (select public.has_role((select auth.uid()), 'admin')));

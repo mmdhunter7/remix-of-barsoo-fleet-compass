@@ -1,2 +1,0 @@
-CREATE OR REPLACE VIEW public.driver_document_alerts WITH (security_invoker = true) AS SELECT d.*, p.full_name AS driver_name FROM public.driver_documents d JOIN public.drivers r ON r.id = d.driver_id JOIN public.profiles p ON p.id = r.id WHERE d.expires_on <= (now() AT TIME ZONE 'Asia/Tehran')::date + d.warning_days;
-GRANT SELECT ON public.driver_document_alerts TO authenticated, service_role;
