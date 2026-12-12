@@ -1,5 +1,10 @@
 # Barsoo roadmap
 
+## Private first-administrator setup
+- [x] Collect private setup code securely and protect first-admin provisioning with atomic registration
+- [x] Open the main administrator creation form first when no admin exists; preserve normal login after setup
+- [ ] Test private-code protection and completed/failed provisioning; verify the form and save changes
+
 ## Selected deletion-function security request
 - [x] Replace dynamic deletion/restoration commands with static allowlisted statements and fail-closed active-admin checks
 - [x] Verify database permissions, six-second restoration and denied access with rolled-back database regression fixtures; four existing tests pass, basic rescan clears both selected findings and finding statuses are updated

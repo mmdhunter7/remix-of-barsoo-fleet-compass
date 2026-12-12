@@ -33,7 +33,8 @@ use the editor.
 - Creating, editing and deactivating drivers/employees goes through admin-checked server functions in `src/lib/users.functions.ts` (service-role client loaded inside the handler). Why: they also change auth accounts.
 - Roles live only in `public.user_roles`; role panels (`/admin`, `/driver`, `/employee`) redirect via `requireRole()` in `src/lib/guards.ts`, while RLS enforces data access. Why: UI guards are not security.
 - Role checks require an active profile and only reveal self roles or roles to active admins; account status changes use privileged account management. Why: stale sessions must not retain disabled privileges or reactivate themselves.
-- Public first-admin creation is disabled after initial provisioning; privileged avatar cleanup accepts only the removed user's own folder and account/mission write errors use safe messages. Why: prevent account takeover, cross-user deletion and internal detail disclosure.
+- First-admin setup requires the server-only private setup code; a service-only, transaction-locked RPC creates the profile and role atomically and refuses once any admin exists. Why: permit owner provisioning without public takeover or concurrent first-admin accounts.
+- Privileged avatar cleanup accepts only the removed user's own folder and account/mission write errors use safe messages. Why: prevent cross-user deletion and internal detail disclosure.
 - Profile photos are in the private `avatars` bucket; render them with `UserAvatar`/`useAvatarUrl` (signed links). Why: public buckets are blocked in this workspace.
 - All UI text is Persian, layout is RTL, dates use `formatJalali()` and numbers `toFaDigits()`/`formatNumber()`. Why: Persian-only product.
 - The public homepage is styled by `src/landing.css`, with every selector scoped under the `.bz` wrapper and loaded only from the index route head. Why: its hand-written CSS must not leak into the Tailwind-styled panels.

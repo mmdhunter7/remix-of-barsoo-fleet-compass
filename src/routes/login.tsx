@@ -47,7 +47,10 @@ function LoginPage() {
   const [needsSetup, setNeedsSetup] = useState(false);
 
   useEffect(() => {
-    void supabase.rpc("admin_exists").then(({ data }) => setNeedsSetup(data === false));
+    void supabase.rpc("admin_exists").then(({ data, error }) => {
+      setNeedsSetup(!error && data === false);
+      if (!error && data === false) void navigate({ to: '/setup', replace: true });
+    });
     void queryClient.fetchQuery(meQuery).then((me) => {
       if (me) void navigate({ to: ROLE_HOME[me.role] });
     });

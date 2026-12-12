@@ -5,6 +5,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isValidUsername, normalizeUsername, usernameToEmail, toEnDigits } from "@/lib/fa";
 import { ownedAvatarPath, personDatabaseError } from "@/lib/security-rules";
+import { verifyAdminSetupCode } from "@/lib/admin-setup";
 
 const usernameSchema = z
   .string()
@@ -65,17 +66,17 @@ function friendlyAuthError(message: string): string {
   return message;
 }
 
-/** Creates the very first administrator. Refuses once any admin exists. */
+/** Private-code provisioning only; database serialization prevents two initial admins. */
 export const bootstrapAdmin = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
-    z.object({ username: usernameSchema, password: passwordSchema, fullName: baseFields.fullName }).parse(input),
+    z.object({ username: usernameSchema, password: passwordSchema, fullName: baseFields.fullName, setupCode: z.string().min(24).max(256) }).parse(input),
   )
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
+  .handler(async ({ data }) => {
+    verifyAdminSetupCode(data.setupCode, process.env['ADMIN_SETUP_CODE']);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-    if ((count ?? 0) > 0) throw new Error("مدیر سیستم قبلاً ایجاد شده است");
+    const { count, error: countError } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+    if (countError || count === null) throw new Error("بررسی وضعیت راه‌اندازی انجام نشد؛ دوباره تلاش کنید");
+    if (count > 0) throw new Error("مدیر سیستم قبلاً ایجاد شده است");
 
     const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email: usernameToEmail(data.username),
@@ -83,13 +84,14 @@ export const bootstrapAdmin = createServerFn({ method: "POST" })
       email_confirm: true,
       user_metadata: { username: data.username, full_name: data.fullName },
     });
-    if (error || !created.user) throw new Error(friendlyAuthError(error?.message ?? "خطا در ایجاد حساب"));
+    if (error || !created.user) throw new Error(/already been registered|already exists|duplicate/i.test(error?.message ?? '') ? "این نام کاربری قبلاً استفاده شده است" : "ایجاد حساب انجام نشد؛ دوباره تلاش کنید");
     const id = created.user.id;
-    const p = await supabaseAdmin.from("profiles").insert({ id, username: data.username, full_name: data.fullName });
-    const r = await supabaseAdmin.from("user_roles").insert({ user_id: id, role: "admin" });
-    if (p.error || r.error) {
+    const { data: completed, error: completionError } = await supabaseAdmin.rpc('complete_initial_admin', {
+      _user_id: id, _username: data.username, _full_name: data.fullName,
+    });
+    if (completionError || completed !== true) {
       await supabaseAdmin.auth.admin.deleteUser(id);
-      throw new Error(p.error?.message ?? r.error?.message ?? "خطا در ذخیره اطلاعات");
+      throw new Error("راه‌اندازی انجام نشد یا مدیر قبلاً ثبت شده است؛ صفحه را تازه کنید");
     }
     return { ok: true };
   });

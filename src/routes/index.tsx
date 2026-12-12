@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Mail, MapPin, Phone, Printer, Mailbox, X } from "lucide-react";
 import logo from "@/assets/barsoo-logo-full.png.asset.json";
 import landingCss from "@/landing.css?url";
+import { supabase } from '@/integrations/supabase/client';
 
 const TITLE = "مهندسی برسو | مدیریت هوشمند حمل‌ونقل کارکنان";
 const DESC = "برسو؛ سامانه هوشمند ایاب‌وذهاب کارکنان: چینش هوشمند سرویس صبح و عصر، مسیریابی روی نقشه، مدیریت رانندگان، ماموریت‌ها و پیامک.";
@@ -54,9 +55,16 @@ const NAV = [
 ] as const;
 
 function Landing() {
+  const navigate = useNavigate();
   const root = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("#home");
+
+  useEffect(() => {
+    void supabase.rpc('admin_exists').then(({ data, error }) => {
+      if (!error && data === false) void navigate({ to: '/setup', replace: true });
+    });
+  }, [navigate]);
 
   useEffect(() => {
     if (!menu) return;
