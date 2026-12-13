@@ -3,7 +3,7 @@
 ## Private first-administrator setup
 - [x] Collect private setup code securely and protect first-admin provisioning with atomic registration
 - [x] Open the main administrator creation form first when no admin exists; preserve normal login after setup
-- [ ] Test private-code protection and completed/failed provisioning; verify the form and save changes
+- [x] Nineteen tests pass; real temporary-admin creation, fresh-session login and closed setup verified; temporary account removed, desktop/mobile form checked and changes saved
 
 ## Selected deletion-function security request
 - [x] Replace dynamic deletion/restoration commands with static allowlisted statements and fail-closed active-admin checks

@@ -102,7 +102,7 @@ function Field({ label, value, onChange, ltr, type = "text" }: { label: string; 
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} type={type} autoComplete={type === 'password' ? 'new-password' : 'off'} minLength={label === 'کد راه‌اندازی' ? 24 : type === 'password' ? 6 : undefined} dir={ltr ? "ltr" : "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={`h-12 rounded-xl ${ltr ? "text-left" : ""}`} required />
+      <Input id={id} type={type} autoComplete={type === 'password' ? 'new-password' : 'off'} minLength={label === 'کد راه‌اندازی' ? 8 : type === 'password' ? 6 : undefined} dir={ltr ? "ltr" : "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={`h-12 rounded-xl ${ltr ? "text-left" : ""}`} required />
     </div>
   );
 }

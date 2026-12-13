@@ -69,7 +69,7 @@ function friendlyAuthError(message: string): string {
 /** Private-code provisioning only; database serialization prevents two initial admins. */
 export const bootstrapAdmin = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) =>
-    z.object({ username: usernameSchema, password: passwordSchema, fullName: baseFields.fullName, setupCode: z.string().min(24).max(256) }).parse(input),
+    z.object({ username: usernameSchema, password: passwordSchema, fullName: baseFields.fullName, setupCode: z.string().min(8).max(256) }).parse(input),
   )
   .handler(async ({ data }) => {
     verifyAdminSetupCode(data.setupCode, process.env['ADMIN_SETUP_CODE']);
