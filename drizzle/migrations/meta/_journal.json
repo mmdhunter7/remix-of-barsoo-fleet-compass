@@ -22,6 +22,13 @@
       "when": 1797074255037,
       "tag": "0002_atomic_private_first_admin_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797228365486,
+      "tag": "0003_one_payroll_statement_per_driver_month",
+      "breakpoints": true
     }
   ]
 }

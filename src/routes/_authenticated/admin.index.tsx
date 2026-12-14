@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, Award, Bus, CalendarClock, ClipboardList, Eye, EyeOff, Factory, MapPinOff, MessageSquareText, Route as RouteIcon, Send, Settings, Users, UsersRound, Wallet } from "lucide-react";
+import { ArrowLeft, Award, Bus, Calculator, CalendarClock, ClipboardList, Eye, EyeOff, Factory, MapPinOff, MessageSquareText, Plane, Route as RouteIcon, Send, Settings, ShieldCheck, Users, UsersRound, Wallet } from "lucide-react";
 import { PageHeader, StatCard } from "@/components/app/AppShell";
 import { driversQuery, employeesQuery, meQuery, settingsQuery, vehiclesQuery } from "@/lib/queries";
 import { formatTime, formatToman, toFaDigits, TRANSPORT_PREF_LABEL } from "@/lib/fa";
@@ -18,17 +18,38 @@ export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminDashboard,
 });
 
-const QUICK = [
-  { to: "/admin/planning", label: "چینش هوشمند", icon: RouteIcon },
-  { to: "/admin/missions", label: "ماموریت‌ها", icon: CalendarClock },
-  { to: "/admin/standby", label: "در اختیار", icon: ClipboardList },
-  { to: "/admin/drivers", label: "رانندگان", icon: Users },
-  { to: "/admin/employees", label: "کارکنان", icon: UsersRound },
-  { to: "/admin/vehicles", label: "خودروها", icon: Bus },
-  { to: "/admin/rewards", label: "پاداش و جریمه", icon: Award },
-  { to: "/admin/messages", label: "پیام‌ها", icon: MessageSquareText },
-  { to: "/admin/sms", label: "پیامک", icon: Send },
-  { to: "/admin/settings", label: "تنظیمات", icon: Settings },
+const QUICK_GROUPS = [
+  {
+    title: "عملیات و سفر",
+    description: "برنامه‌ریزی، سوابق و سفرهای پروازی",
+    items: [
+      { to: "/admin/planning", label: "چینش هوشمند", description: "چیدمان سرویس‌های رفت و برگشت", icon: RouteIcon },
+      { to: "/admin/missions", label: "مأموریت‌ها", description: "پوشه و ثبت کارکرد رانندگان", icon: CalendarClock },
+      { to: "/admin/standby", label: "در اختیار", description: "ثبت و مرور سوابق در اختیاری", icon: ClipboardList },
+      { to: "/admin/flights", label: "پروازها", description: "بلیط رفت و برگشت مسافران", icon: Plane },
+    ],
+  },
+  {
+    title: "افراد و ناوگان",
+    description: "پرونده‌ها، خودروها و مدارک",
+    items: [
+      { to: "/admin/drivers", label: "رانندگان", description: "مشخصات، حقوق و خودروی راننده", icon: Users },
+      { to: "/admin/employees", label: "کارکنان", description: "آدرس و نوع سرویس کارکنان", icon: UsersRound },
+      { to: "/admin/vehicles", label: "خودروها", description: "پلاک، ظرفیت و وضعیت ناوگان", icon: Bus },
+      { to: "/admin/documents", label: "بیمه و مدارک", description: "هشدار قبل از پایان اعتبار", icon: ShieldCheck },
+    ],
+  },
+  {
+    title: "مالی و ارتباطات",
+    description: "حسابداری، پیام‌ها و تنظیمات",
+    items: [
+      { to: "/admin/accounting", label: "حسابداری رانندگان", description: "صورت‌وضعیت ماهانه، اکسل و چاپ", icon: Calculator },
+      { to: "/admin/rewards", label: "پاداش و جریمه", description: "ثبت رویدادهای مالی و انضباطی", icon: Award },
+      { to: "/admin/messages", label: "پیام‌ها", description: "گفت‌وگوی کارکنان با مدیریت", icon: MessageSquareText },
+      { to: "/admin/sms", label: "پیامک", description: "پیگیری اعلان‌های ارسالی", icon: Send },
+      { to: "/admin/settings", label: "تنظیمات", description: "محل کار، ساعات و اطلاعات شرکت", icon: Settings },
+    ],
+  },
 ] as const;
 
 function AdminDashboard() {
@@ -88,14 +109,24 @@ function AdminDashboard() {
         </div>
       ) : null}
 
-      <section className="mt-6">
-        <h2 className="mb-3 text-sm font-bold">دسترسی سریع</h2>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 xl:grid-cols-10">
-          {QUICK.map((q) => (
-            <Link key={q.to} to={q.to} className="flex flex-col items-center gap-2 rounded-xl border bg-card px-2 py-3 text-center text-xs font-bold shadow-soft transition hover:border-primary hover:text-primary">
-              <q.icon className="h-4 w-4 text-primary" />
-              {q.label}
-            </Link>
+      <section className="mt-7">
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <div><h2 className="text-lg font-black">دسترسی سریع</h2><p className="mt-1 text-xs text-muted-foreground">بخش‌های اصلی سامانه، دسته‌بندی‌شده برای دسترسی راحت‌تر</p></div>
+        </div>
+        <div className="grid gap-4 xl:grid-cols-3">
+          {QUICK_GROUPS.map((group) => (
+            <section key={group.title} className="rounded-2xl border bg-card p-4 shadow-soft">
+              <div className="mb-3 border-b pb-3"><h3 className="text-sm font-black">{group.title}</h3><p className="mt-1 text-[11px] text-muted-foreground">{group.description}</p></div>
+              <div className="space-y-2">
+                {group.items.map((item) => (
+                  <Link key={item.to} to={item.to} className="group flex items-center gap-3 rounded-xl border border-transparent bg-muted/60 p-3 transition hover:border-primary/30 hover:bg-accent">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-brand-soft text-primary transition group-hover:bg-gradient-brand group-hover:text-primary-foreground"><item.icon className="h-4 w-4" /></span>
+                    <span className="min-w-0 flex-1"><span className="block text-sm font-bold">{item.label}</span><span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{item.description}</span></span>
+                    <ArrowLeft className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:-translate-x-0.5 group-hover:text-primary" />
+                  </Link>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </section>

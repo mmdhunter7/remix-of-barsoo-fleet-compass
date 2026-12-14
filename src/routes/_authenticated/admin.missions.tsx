@@ -152,6 +152,7 @@ function NewMissionDialog({ open, onOpenChange, defaultDate, folderId, onSaved }
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [extra, setExtra] = useState("");
   const [notes, setNotes] = useState("");
+  const [fee, setFee] = useState("");
   const [autoSms, setAutoSms] = useState(settings?.sms_auto_send ?? true);
   const [busy, setBusy] = useState(false);
   const workplace = settings?.workplace_name ?? "محل کار";
@@ -168,6 +169,8 @@ function NewMissionDialog({ open, onOpenChange, defaultDate, folderId, onSaved }
     const d = activeDrivers.find((x) => x.id === driverId);
     if (!d) return void toast.error("راننده را انتخاب کنید");
     if (!origin.trim() || !destination.trim()) return void toast.error("مبدا و مقصد را بنویسید");
+    const missionFee = Number(fee.replace(/[^0-9]/g, ""));
+    if (!fee.trim() || !Number.isSafeInteger(missionFee) || missionFee < 0) return void toast.error("حق مأموریت را به تومان وارد کنید");
     const extras = extra.split(/[\n،,]/).map((x) => x.trim()).filter(Boolean);
     const stops = [
       ...flightPicked.map((f) => ({ flightTravelerId: f.id, employeeId: null, passengerName: f.full_name, passengerPhone: f.phone, address: null, lat: null, lng: null, eta: null })),
@@ -185,6 +188,7 @@ function NewMissionDialog({ open, onOpenChange, defaultDate, folderId, onSaved }
           kind: "mission",
           replacePlan: false,
           missions: [{
+            fee: missionFee,
             driverId: d.id,
             vehicleId: d.vehicle?.id ?? null,
             driverName: d.profile.full_name,
@@ -205,6 +209,7 @@ function NewMissionDialog({ open, onOpenChange, defaultDate, folderId, onSaved }
       setFlightPicked([]);
       setExtra("");
       setNotes("");
+      setFee("");
       onOpenChange(false);
     } catch (err) {
       toast.error(readError(err));
@@ -238,6 +243,11 @@ function NewMissionDialog({ open, onOpenChange, defaultDate, folderId, onSaved }
           <div className="grid gap-4 sm:grid-cols-2">
             <Place id="ms-origin" label="مبدا" value={origin} onChange={setOrigin} workplace={workplace} />
             <Place id="ms-dest" label="مقصد" value={destination} onChange={setDestination} workplace={workplace} />
+          </div>
+          <div className="space-y-2 rounded-xl border bg-muted/50 p-3">
+            <Label htmlFor="ms-fee">حق مأموریت (تومان)</Label>
+            <Input id="ms-fee" inputMode="numeric" dir="ltr" required value={fee} onChange={(e) => setFee(e.target.value)} placeholder="مبلغ این مأموریت" />
+            <p className="text-xs text-muted-foreground">همین مبلغ در حسابداری ماهانهٔ پوشهٔ {activeDrivers.find((d) => d.id === driverId)?.profile.full_name ?? "راننده"} محاسبه می‌شود.</p>
           </div>
           <div className="space-y-2">
             <Label>مسافران ({toFaDigits(picked.size)} نفر انتخاب شده)</Label>

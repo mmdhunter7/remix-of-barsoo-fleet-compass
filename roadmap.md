@@ -1,5 +1,12 @@
 # Barsoo roadmap
 
+## Dashboard and monthly driver accounting (current)
+- [ ] Put «پروازها» on the dashboard and rename the previous flying-people labels
+- [ ] Group and polish dashboard quick links and sidebar navigation
+- [ ] Add per-driver Jalali monthly folders with fixed salary + mission fees + standby fees
+- [ ] Save one statement per driver/month and provide Excel and print output
+- [ ] Add concrete accounting tests, verify signed-in flows and commit
+
 ## Private first-administrator setup
 - [x] Collect private setup code securely and protect first-admin provisioning with atomic registration
 - [x] Open the main administrator creation form first when no admin exists; preserve normal login after setup

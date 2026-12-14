@@ -324,3 +324,18 @@
 .license-plate-select { width: 100%; height: 42px; padding: 0; border: 0; background: var(--plate-face); color: var(--plate-ink); font-size: 26px; font-weight: 900; text-align: center; }
 .license-plate-field:focus-visible, .license-plate-select:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 .driver-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; background: var(--gradient-brand-soft); color: var(--accent-foreground); }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body:has(#payroll-print) * { visibility: hidden; }
+  body:has(#payroll-print) #payroll-print,
+  body:has(#payroll-print) #payroll-print * { visibility: visible; }
+  body:has(#payroll-print) #payroll-print {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  body:has(#payroll-print) #payroll-print section { break-inside: avoid; }
+}

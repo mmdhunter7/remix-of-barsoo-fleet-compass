@@ -18,6 +18,7 @@ import { Route as AuthenticatedDriverRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedEmployeeRouteImport } from './routes/_authenticated/employee'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAccountRouteImport } from './routes/_authenticated/admin.account'
+import { Route as AuthenticatedAdminAccountingRouteImport } from './routes/_authenticated/admin.accounting'
 import { Route as AuthenticatedAdminDocumentsRouteImport } from './routes/_authenticated/admin.documents'
 import { Route as AuthenticatedAdminDriversRouteImport } from './routes/_authenticated/admin.drivers'
 import { Route as AuthenticatedAdminEmployeesRouteImport } from './routes/_authenticated/admin.employees'
@@ -82,6 +83,12 @@ const AuthenticatedAdminAccountRoute =
   AuthenticatedAdminAccountRouteImport.update({
     id: '/account',
     path: '/account',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAccountingRoute =
+  AuthenticatedAdminAccountingRouteImport.update({
+    id: '/accounting',
+    path: '/accounting',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminDocumentsRoute =
@@ -212,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/driver': typeof AuthenticatedDriverRouteWithChildren
   '/employee': typeof AuthenticatedEmployeeRouteWithChildren
   '/admin/account': typeof AuthenticatedAdminAccountRoute
+  '/admin/accounting': typeof AuthenticatedAdminAccountingRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/drivers': typeof AuthenticatedAdminDriversRoute
   '/admin/employees': typeof AuthenticatedAdminEmployeesRoute
@@ -239,6 +247,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/setup': typeof SetupRoute
   '/admin/account': typeof AuthenticatedAdminAccountRoute
+  '/admin/accounting': typeof AuthenticatedAdminAccountingRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/admin/drivers': typeof AuthenticatedAdminDriversRoute
   '/admin/employees': typeof AuthenticatedAdminEmployeesRoute
@@ -271,6 +280,7 @@ export interface FileRoutesById {
   '/_authenticated/driver': typeof AuthenticatedDriverRouteWithChildren
   '/_authenticated/employee': typeof AuthenticatedEmployeeRouteWithChildren
   '/_authenticated/admin/account': typeof AuthenticatedAdminAccountRoute
+  '/_authenticated/admin/accounting': typeof AuthenticatedAdminAccountingRoute
   '/_authenticated/admin/documents': typeof AuthenticatedAdminDocumentsRoute
   '/_authenticated/admin/drivers': typeof AuthenticatedAdminDriversRoute
   '/_authenticated/admin/employees': typeof AuthenticatedAdminEmployeesRoute
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
     | '/driver'
     | '/employee'
     | '/admin/account'
+    | '/admin/accounting'
     | '/admin/documents'
     | '/admin/drivers'
     | '/admin/employees'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/setup'
     | '/admin/account'
+    | '/admin/accounting'
     | '/admin/documents'
     | '/admin/drivers'
     | '/admin/employees'
@@ -361,6 +373,7 @@ export interface FileRouteTypes {
     | '/_authenticated/driver'
     | '/_authenticated/employee'
     | '/_authenticated/admin/account'
+    | '/_authenticated/admin/accounting'
     | '/_authenticated/admin/documents'
     | '/_authenticated/admin/drivers'
     | '/_authenticated/admin/employees'
@@ -454,6 +467,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/admin/account'
       preLoaderRoute: typeof AuthenticatedAdminAccountRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/accounting': {
+      id: '/_authenticated/admin/accounting'
+      path: '/accounting'
+      fullPath: '/admin/accounting'
+      preLoaderRoute: typeof AuthenticatedAdminAccountingRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/documents': {
@@ -601,6 +621,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAccountRoute: typeof AuthenticatedAdminAccountRoute
+  AuthenticatedAdminAccountingRoute: typeof AuthenticatedAdminAccountingRoute
   AuthenticatedAdminDocumentsRoute: typeof AuthenticatedAdminDocumentsRoute
   AuthenticatedAdminDriversRoute: typeof AuthenticatedAdminDriversRoute
   AuthenticatedAdminEmployeesRoute: typeof AuthenticatedAdminEmployeesRoute
@@ -618,6 +639,7 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAccountRoute: AuthenticatedAdminAccountRoute,
+  AuthenticatedAdminAccountingRoute: AuthenticatedAdminAccountingRoute,
   AuthenticatedAdminDocumentsRoute: AuthenticatedAdminDocumentsRoute,
   AuthenticatedAdminDriversRoute: AuthenticatedAdminDriversRoute,
   AuthenticatedAdminEmployeesRoute: AuthenticatedAdminEmployeesRoute,

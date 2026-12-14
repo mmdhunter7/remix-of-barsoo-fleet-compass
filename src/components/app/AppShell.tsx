@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { UndoTray } from "@/components/app/UndoTray";
 import { DocumentAlerts } from "@/components/app/DocumentAlerts";
 
-export type NavItem = { to: NonNullable<LinkProps["to"]>; label: string; icon: LucideIcon; exact?: boolean; badge?: number };
+export type NavItem = { to: NonNullable<LinkProps["to"]>; label: string; icon: LucideIcon; exact?: boolean; badge?: number; section?: string };
 
 const MENU_KEY = "barsoo.menu.collapsed";
 
@@ -31,7 +31,7 @@ export function AppShell({ me, nav, children }: { me: Me; nav: NavItem[]; childr
   }
   return (
     <div className="flex min-h-screen w-full bg-background">
-      <aside className={cn("sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-l border-sidebar-border bg-sidebar bg-gradient-sidebar text-sidebar-foreground", !collapsed && "lg:flex")}>
+      <aside className={cn("sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-l border-sidebar-border bg-sidebar bg-gradient-sidebar text-sidebar-foreground", !collapsed && "lg:flex")}>
         <SidebarBody me={me} nav={nav} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -73,6 +73,13 @@ function SidebarBody({ me, nav, onNavigate }: { me: Me; nav: NavItem[]; onNaviga
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const groups = nav.reduce<Array<{ title: string; items: NavItem[] }>>((all, item) => {
+    const title = item.section ?? "منوی اصلی";
+    const existing = all.find((group) => group.title === title);
+    if (existing) existing.items.push(item);
+    else all.push({ title, items: [item] });
+    return all;
+  }, []);
 
   async function logout() {
     await supabase.auth.signOut();
@@ -91,25 +98,34 @@ function SidebarBody({ me, nav, onNavigate }: { me: Me; nav: NavItem[]; onNaviga
         <span className="text-sidebar-foreground/60">نقش شما: </span>
         <span className="font-bold text-sidebar-primary">{ROLE_LABEL[me.role]}</span>
       </div>
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3">
-        {nav.map((item) => {
-          const active = item.exact ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={onNavigate}
-              className={cn(
-                "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-all",
-                active ? "bg-gradient-brand text-primary-foreground shadow-elegant" : "text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-              )}
-            >
-              <item.icon className="h-4 w-4 shrink-0" />
-              <span className="flex-1">{item.label}</span>
-              {item.badge ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-warning px-1.5 text-[11px] font-black text-warning-foreground">{toFaDigits(item.badge)}</span> : null}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto px-3 pb-4">
+        <div className="space-y-5">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <p className="mb-2 px-3 text-[10px] font-black tracking-wide text-sidebar-foreground/45">{group.title}</p>
+              <div className="space-y-1">
+                {group.items.map((item) => {
+                  const active = item.exact ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
+                  return (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={onNavigate}
+                      className={cn(
+                        "group relative flex items-center gap-3 rounded-xl border px-3 py-2.5 text-[13px] font-medium transition-all",
+                        active ? "border-primary/20 bg-gradient-brand text-primary-foreground shadow-elegant" : "border-transparent text-sidebar-foreground/75 hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                      )}
+                    >
+                      <span className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-lg", active ? "bg-primary-foreground/15" : "bg-sidebar-accent text-sidebar-primary group-hover:bg-background")}><item.icon className="h-4 w-4" /></span>
+                      <span className="flex-1">{item.label}</span>
+                      {item.badge ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-warning px-1.5 text-[11px] font-black text-warning-foreground">{toFaDigits(item.badge)}</span> : null}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </nav>
       <div className="p-4">
         <button onClick={logout} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-sidebar-foreground/75 transition hover:bg-destructive/20 hover:text-sidebar-accent-foreground">
