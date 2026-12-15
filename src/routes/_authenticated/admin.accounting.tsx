@@ -157,8 +157,8 @@ function DriverPayroll({ driver, month }: { driver: DriverWithRefs; month: strin
     if (!payroll) return;
     setBusy("excel");
     try {
-      const { default: writeXlsxFile } = await import("write-excel-file");
-      await writeXlsxFile(excelRows(payroll), { fileName: `صورت-وضعیت-${driver.profile.username}-${month}.xlsx` });
+      const { default: writeXlsxFile } = await import("write-excel-file/browser");
+      await writeXlsxFile(excelRows(payroll)).toFile(`صورت-وضعیت-${driver.profile.username}-${month}.xlsx`);
       toast.success("فایل اکسل صورت‌وضعیت آماده شد");
     } catch (error) {
       toast.error(readError(error));
