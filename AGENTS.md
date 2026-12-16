@@ -29,6 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 ## Project rules
+- Browser Cloud HTTP requests and signed file URLs go through the fixed-host /api/cloud transport installed client-only by the router; preserve generated clients and validate bearer tokens for private proxy requests. Why: avoid direct browser dependence on the Cloud host without changing RLS or session storage.
 - Accounts are username-only: auth calls use `usernameToEmail()` from `src/lib/fa.ts`; never ask users for an email. Why: admins assign credentials and public signup is disabled.
 - Creating, editing and deactivating drivers/employees goes through admin-checked server functions in `src/lib/users.functions.ts` (service-role client loaded inside the handler). Why: they also change auth accounts.
 - Roles live only in `public.user_roles`; role panels (`/admin`, `/driver`, `/employee`) redirect via `requireRole()` in `src/lib/guards.ts`, while RLS enforces data access. Why: UI guards are not security.

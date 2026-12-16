@@ -1,5 +1,11 @@
 # Barsoo roadmap
 
+## Same-origin Cloud connection (current request)
+- [x] Relay login, refresh, data access and private signed file links through the app with unchanged Cloud permissions
+- [ ] Test allowed/blocked requests and browser login when the direct Cloud host is blocked
+- [ ] Check errors, review security and commit
+- [ ] Connect the purchased domain (waiting on domain name and owner's DNS settings); Iran-network access requires a real local test
+
 ## Dashboard and monthly driver accounting (current)
 - [ ] Put «پروازها» on the dashboard and rename the previous flying-people labels
 - [ ] Group and polish dashboard quick links and sidebar navigation

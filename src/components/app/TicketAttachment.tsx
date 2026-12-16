@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { readError } from "@/lib/errors";
+import { sameOriginCloudUrl } from "@/lib/cloud-transport";
 export async function removeTicketFiles(paths: (string | null | undefined)[]) {
   const files = paths.filter((p): p is string => Boolean(p));
   if (!files.length) return;
@@ -20,7 +21,7 @@ export async function uploadTicket(file: File) {
 }
 export function TicketDownload({ path }: { path: string }) {
   async function download() {
-    try { const { data, error } = await supabase.storage.from("travel-tickets").createSignedUrl(path, 60); if (error) throw error; if (!data?.signedUrl) return; const a = document.createElement("a"); a.href = data.signedUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.click(); } catch (error) { toast.error(readError(error)); }
+    try { const { data, error } = await supabase.storage.from("travel-tickets").createSignedUrl(path, 60); if (error) throw error; if (!data?.signedUrl) return; const a = document.createElement("a"); a.href = sameOriginCloudUrl(data.signedUrl); a.target = "_blank"; a.rel = "noopener noreferrer"; a.click(); } catch (error) { toast.error(readError(error)); }
   }
   return <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => void download()}><Download className="h-3 w-3" /> فایل بلیط</Button>;
 }

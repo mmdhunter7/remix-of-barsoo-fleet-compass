@@ -39,6 +39,7 @@ import { Route as AuthenticatedEmployeeIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedEmployeeAccountRouteImport } from './routes/_authenticated/employee.account'
 import { Route as AuthenticatedEmployeeMessagesRouteImport } from './routes/_authenticated/employee.messages'
 import { Route as AuthenticatedEmployeeRewardsRouteImport } from './routes/_authenticated/employee.rewards'
+import { Route as ApiCloudSplatRouteImport } from './routes/api/cloud/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -210,6 +211,11 @@ const AuthenticatedEmployeeRewardsRoute =
     path: '/rewards',
     getParentRoute: () => AuthenticatedEmployeeRoute,
   } as any)
+const ApiCloudSplatRoute = ApiCloudSplatRouteImport.update({
+  id: '/api/cloud/$',
+  path: '/api/cloud/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -238,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/employee/account': typeof AuthenticatedEmployeeAccountRoute
   '/employee/messages': typeof AuthenticatedEmployeeMessagesRoute
   '/employee/rewards': typeof AuthenticatedEmployeeRewardsRoute
+  '/api/cloud/$': typeof ApiCloudSplatRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/driver/': typeof AuthenticatedDriverIndexRoute
   '/employee/': typeof AuthenticatedEmployeeIndexRoute
@@ -266,6 +273,7 @@ export interface FileRoutesByTo {
   '/employee/account': typeof AuthenticatedEmployeeAccountRoute
   '/employee/messages': typeof AuthenticatedEmployeeMessagesRoute
   '/employee/rewards': typeof AuthenticatedEmployeeRewardsRoute
+  '/api/cloud/$': typeof ApiCloudSplatRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/driver': typeof AuthenticatedDriverIndexRoute
   '/employee': typeof AuthenticatedEmployeeIndexRoute
@@ -299,6 +307,7 @@ export interface FileRoutesById {
   '/_authenticated/employee/account': typeof AuthenticatedEmployeeAccountRoute
   '/_authenticated/employee/messages': typeof AuthenticatedEmployeeMessagesRoute
   '/_authenticated/employee/rewards': typeof AuthenticatedEmployeeRewardsRoute
+  '/api/cloud/$': typeof ApiCloudSplatRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/driver/': typeof AuthenticatedDriverIndexRoute
   '/_authenticated/employee/': typeof AuthenticatedEmployeeIndexRoute
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/employee/account'
     | '/employee/messages'
     | '/employee/rewards'
+    | '/api/cloud/$'
     | '/admin/'
     | '/driver/'
     | '/employee/'
@@ -360,6 +370,7 @@ export interface FileRouteTypes {
     | '/employee/account'
     | '/employee/messages'
     | '/employee/rewards'
+    | '/api/cloud/$'
     | '/admin'
     | '/driver'
     | '/employee'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/_authenticated/employee/account'
     | '/_authenticated/employee/messages'
     | '/_authenticated/employee/rewards'
+    | '/api/cloud/$'
     | '/_authenticated/admin/'
     | '/_authenticated/driver/'
     | '/_authenticated/employee/'
@@ -402,6 +414,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
   SetupRoute: typeof SetupRoute
+  ApiCloudSplatRoute: typeof ApiCloudSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -616,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmployeeRewardsRouteImport
       parentRoute: typeof AuthenticatedEmployeeRoute
     }
+    '/api/cloud/$': {
+      id: '/api/cloud/$'
+      path: '/api/cloud/$'
+      fullPath: '/api/cloud/$'
+      preLoaderRoute: typeof ApiCloudSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -714,6 +734,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LoginRoute: LoginRoute,
   SetupRoute: SetupRoute,
+  ApiCloudSplatRoute: ApiCloudSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

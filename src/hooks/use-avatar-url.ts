@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { sameOriginCloudUrl } from "@/lib/cloud-transport";
 
 /** Profile photos live in a private bucket; this resolves a short-lived viewing link. */
 export function useAvatarUrl(path: string | null | undefined) {
@@ -10,7 +11,7 @@ export function useAvatarUrl(path: string | null | undefined) {
     queryFn: async () => {
       const { data, error } = await supabase.storage.from("avatars").createSignedUrl(path!, 3600);
       if (error) return null;
-      return data.signedUrl;
+      return sameOriginCloudUrl(data.signedUrl);
     },
   });
   return data ?? null;
