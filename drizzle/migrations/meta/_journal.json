@@ -29,6 +29,13 @@
       "when": 1797228365486,
       "tag": "0003_one_payroll_statement_per_driver_month",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797488934773,
+      "tag": "0004_allow_trusted_reversible_profile_deletion",
+      "breakpoints": true
     }
   ]
 }
