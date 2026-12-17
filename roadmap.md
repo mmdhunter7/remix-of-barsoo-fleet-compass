@@ -2,8 +2,8 @@
 
 ## Same-origin Cloud connection (current request)
 - [x] Relay login, refresh, data access and private signed file links through the app with unchanged Cloud permissions
-- [ ] Test allowed/blocked requests and browser login when the direct Cloud host is blocked
-- [ ] Check errors, review security and commit
+- [x] Ten transport/security tests; real invalid-login and setup checks pass in a browser with direct Cloud hosts blocked; private unauthenticated requests denied
+- [x] Build OK and all 76 tests pass; security checks cover bearer validation, fixed destination, blocked privileged routes and sandboxed file downloads; automatic independent review unavailable on Free plan
 - [ ] Connect the purchased domain (waiting on domain name and owner's DNS settings); Iran-network access requires a real local test
 
 ## Dashboard and monthly driver accounting (current)

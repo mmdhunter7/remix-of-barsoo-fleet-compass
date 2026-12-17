@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ rows: [] as Array<{ id: string; kind: string; mission_date: string; driver_id?: string; duty_date?: string; stops: [] }> }));
+const state = vi.hoisted(() => ({ rows: [] as Array<{ id: string; kind: string; mission_date: string; driver_id?: string; duty_date?: string; deleted_at?: string | null; stops: [] }> }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: () => {
     let rows = [...state.rows];
     const chain = {
       select: () => chain,
       eq: (key: string, value: string) => { rows = rows.filter((row) => row[key as keyof typeof row] === value); return chain; },
+      is: (key: string, value: null) => { rows = rows.filter((row) => (row[key as keyof typeof row] ?? null) === value); return chain; },
       gte: () => chain,
       lte: () => chain,
       order: () => chain,

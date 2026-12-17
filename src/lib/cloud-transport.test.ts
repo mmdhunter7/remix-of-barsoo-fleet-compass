@@ -70,4 +70,10 @@ describe("Cloud relay permissions", () => {
     expect((await proxyCloudRequest(request("storage/v1/object/sign/avatars/a.png?token=invalid"))).status).toBe(403);
     expect(network.mock.calls[0]?.[0]).toBe("https://cloud.example/storage/v1/object/sign/avatars/a.png?token=invalid");
   });
+  it("sandboxes potentially active files served on the app origin", async () => {
+    network.mockResolvedValueOnce(new Response("<svg></svg>", { headers: { "content-type": "image/svg+xml" } }));
+    const response = await proxyCloudRequest(request("storage/v1/object/sign/avatars/a.svg?token=test"));
+    expect(response.headers.get("content-security-policy")).toContain("sandbox");
+    expect(response.headers.get("content-disposition")).toBe("attachment");
+  });
 });
