@@ -14,6 +14,7 @@ import { isValidUsername, ROLE_HOME, ROLE_LABEL, usernameToEmail, type AppRole }
 import { cn } from "@/lib/utils";
 import { meQuery } from "@/lib/queries";
 import { ALIVE_KEY, REMEMBER_KEY } from "@/lib/session";
+import { loginErrorMessage } from "@/lib/login-error";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -72,7 +73,7 @@ function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
     if (error) {
       setLoading(false);
-      toast.error(/banned/i.test(error.message) ? "حساب شما غیرفعال شده است. با مدیر سیستم تماس بگیرید." : "نام کاربری یا رمز عبور اشتباه است");
+      toast.error(loginErrorMessage(error));
       return;
     }
     const me = await queryClient.fetchQuery({ ...meQuery, staleTime: 0 });

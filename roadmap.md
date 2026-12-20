@@ -1,5 +1,12 @@
 # Barsoo roadmap
 
+## Administrator login and user deletion
+- [x] Confirm behzad exists, is active, and has matching sign-in address and email identity; keep the owner's password unchanged
+- [x] Fix trusted profile deletion/restoration without allowing direct status changes
+- [x] Distinguish credential rejection from connectivity and account-service errors
+- [ ] Exercise deletion and six-second undo using temporary test records; verify login errors in the browser and run tests
+- [ ] Confirm the owner's password login (waiting on a fresh attempt by the owner; no password requested)
+
 ## Same-origin Cloud connection (current request)
 - [x] Relay login, refresh, data access and private signed file links through the app with unchanged Cloud permissions
 - [x] Ten transport/security tests; real invalid-login and setup checks pass in a browser with direct Cloud hosts blocked; private unauthenticated requests denied
